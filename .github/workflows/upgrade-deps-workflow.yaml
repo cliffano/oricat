@@ -1,25 +1,29 @@
 ---
 name: Upgrade Deps
 on: [workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v6
+      # Check out the repository with a personal access token, so that the pushed changes can trigger workflows
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ secrets.STUDIO_GITHUB_TOKEN }}
           set-safe-directory: ${{ github.workspace }}
-      - uses: actions/setup-python@v6
+      # Set up Python 3.14
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - run: git config --global user.email 'pakkunbot'
-      - run: git config --global user.name 'blah+pakkun@cliffano.com'
+      # Install dependencies, then upgrade them to their latest versions
       - run: make clean deps deps-upgrade
+      # Install extra system packages with apt
       - run: sudo make deps-extra-apt
+      # Run the CI build
       - run: make ci
-      - run: git commit -am 'Upgrade dependencies to latest versions'
-      - uses: ad-m/github-push-action@v1.1.0
+      # Commit and push the changes
+      - uses: cliffano/save-changes-action@422c9bac1b95ead2b5739382d7f6d18bc53aefa3 # v2.0.0
         with:
-          tags: false
+          message: 'Upgrade dependencies to latest versions'
           github_token: ${{ secrets.STUDIO_GITHUB_TOKEN }}
-          branch: ${{ github.ref }}

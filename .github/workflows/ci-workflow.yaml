@@ -1,26 +1,47 @@
 ---
 name: CI
 on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       max-parallel: 1
       matrix:
         # Available Python versions: https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json
-        python: [ '3.10', '3.12', '3.14' ]
+        python: [ '3.12', '3.14' ]
     name: python ${{ matrix.python }}
     steps:
-      - uses: actions/checkout@v6
+      # Check out the repository
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           set-safe-directory: ${{ github.workspace }}
-      - uses: actions/setup-python@v6
+      # Set up Python
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      - run: sudo make deps-extra-apt
+      # Install dependencies
+      - run: make deps
+      # Run the CI build
       - run: make ci
+      # Run the example scripts, without failing the build on errors
       - run: make test-examples || echo "Examples test exits with error"
-      - uses: peaceiris/actions-gh-pages@v4
+      # Publish docs from the first matrix job only, avoiding concurrent gh-pages pushes
+      - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        if: strategy.job-index == 0 && github.event_name != 'pull_request'
         with:
           github_token: ${{ secrets.STUDIO_GITHUB_TOKEN }}
-          publish_dir: docs
+          publish_dir: stage/gh-pages
+      # Upload the build output on failure, for investigation beyond the log output
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: build-python-${{ matrix.python }}
+          path: |
+            stage/
+            !**/node_modules/
+            !**/.venv/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 1

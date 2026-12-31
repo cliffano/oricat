@@ -1,11 +1,14 @@
 ---
 name: Release Minor
 on: [workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
     steps:
-      - uses: cliffano/release-action@v1.4.0
+      # Release a new minor version, then push the release commit and tag
+      - uses: cliffano/release-action@6db499e00d0f1cdd2cbe691c4a28b7a6a250220a # v2.2.0
         with:
           release_type: 'minor'
           github_token: ${{ secrets.STUDIO_GITHUB_TOKEN }}

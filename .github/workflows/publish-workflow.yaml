@@ -4,15 +4,24 @@ name: Publish
   push:
     tags:
       - '*'
+permissions:
+  contents: read
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v6
+      # Check out the repository
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           set-safe-directory: ${{ github.workspace }}
-      - uses: actions/setup-python@v6
+      # Set up Python 3.14
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
+      # Build the package and install it locally
       - run: make clean deps package install
-      - run: make publish PASSWORD=${{ secrets.PYPI_TOKEN }}
+      # Publish the package to PyPI
+      - run: make publish PASSWORD=${{ secrets.STUDIO_PYPI_TOKEN }}

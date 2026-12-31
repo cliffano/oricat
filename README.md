@@ -4,6 +4,8 @@
 
 <!-- BEGIN:BADGES -->
 [![Build Status](https://github.com/cliffano/oricat/workflows/CI/badge.svg)](https://github.com/cliffano/oricat/actions?query=workflow%3ACI)
+[![Code Scanning Status](https://github.com/cliffano/oricat/workflows/CodeQL/badge.svg)](https://github.com/cliffano/oricat/actions?query=workflow%3ACodeQL)
+[![Dependencies Status](https://img.shields.io/librariesio/release/pypi/oricat)](https://libraries.io/npm/oricat)
 [![Security Status](https://snyk.io/test/github/cliffano/oricat/badge.svg)](https://snyk.io/test/github/cliffano/oricat)
 [![Published Version](https://img.shields.io/pypi/v/oricat.svg)](https://pypi.python.org/pypi/oricat)
 <!-- END:BADGES -->
@@ -49,16 +51,17 @@ License plates detected in the images will be blurred. Processed images are writ
 ## Colophon
 
 <!-- BEGIN:DEVELOPERS_GUIDE -->
-[Developer's Guide](https://cliffano.github.io/developers_guide.html#python)
+[Developer's Guide](https://cliffano.github.io/developers-guide-python.html)
 <!-- END:DEVELOPERS_GUIDE -->
 
 <!-- BEGIN:BUILD_REPORTS -->
 Build reports:
 
 * [Lint report](https://cliffano.github.io/oricat/lint/pylint/index.html)
-* [Code complexity report](https://cliffano.github.io/oricat/complexity/wily/index.html)
+* [Code complexity report](https://cliffano.github.io/oricat/complexity/radon/index.html)
 * [Unit tests report](https://cliffano.github.io/oricat/test/pytest/index.html)
 * [Test coverage report](https://cliffano.github.io/oricat/coverage/coverage/index.html)
 * [Integration tests report](https://cliffano.github.io/oricat/test-integration/pytest/index.html)
 * [API Documentation](https://cliffano.github.io/oricat/doc/sphinx/index.html)
+
 <!-- END:BUILD_REPORTS -->
