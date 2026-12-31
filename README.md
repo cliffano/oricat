@@ -1,8 +1,12 @@
+<!-- BEGIN:AVATAR -->
 ![Avatar](avatar.jpg)
+<!-- END:AVATAR -->
 
+<!-- BEGIN:BADGES -->
 [![Build Status](https://github.com/cliffano/oricat/workflows/CI/badge.svg)](https://github.com/cliffano/oricat/actions?query=workflow%3ACI)
 [![Security Status](https://snyk.io/test/github/cliffano/oricat/badge.svg)](https://snyk.io/test/github/cliffano/oricat)
 [![Published Version](https://img.shields.io/pypi/v/oricat.svg)](https://pypi.python.org/pypi/oricat)
+<!-- END:BADGES -->
 
 # Oricat
 
@@ -12,7 +16,9 @@ Given a folder of images, Oricat will organise those files by orientation into s
 
 ## Installation
 
-    pip3 install oricat
+```text
+pip3 install oricat
+```
 
 ## Usage
 
@@ -20,7 +26,9 @@ Given a folder of images, Oricat will organise those files by orientation into s
 
 Command:
 
-    oricat categorise-orientation --input-dir some/input/folder/ --output-dir some/output/folder/
+```text
+oricat categorise-orientation --input-dir some/input/folder/ --output-dir some/output/folder/
+```
 
 The categorised images will then be moved to:
 
@@ -32,14 +40,19 @@ The categorised images will then be moved to:
 
 Command:
 
-    oricat blur-plates --input-dir some/input/folder/ --output-dir some/output/folder/
+```text
+oricat blur-plates --input-dir some/input/folder/ --output-dir some/output/folder/
+```
 
 License plates detected in the images will be blurred. Processed images are written to the output directory preserving the original filenames.
 
 ## Colophon
 
+<!-- BEGIN:DEVELOPERS_GUIDE -->
 [Developer's Guide](https://cliffano.github.io/developers_guide.html#python)
+<!-- END:DEVELOPERS_GUIDE -->
 
+<!-- BEGIN:BUILD_REPORTS -->
 Build reports:
 
 * [Lint report](https://cliffano.github.io/oricat/lint/pylint/index.html)
@@ -48,3 +61,4 @@ Build reports:
 * [Test coverage report](https://cliffano.github.io/oricat/coverage/coverage/index.html)
 * [Integration tests report](https://cliffano.github.io/oricat/test-integration/pytest/index.html)
 * [API Documentation](https://cliffano.github.io/oricat/doc/sphinx/index.html)
+<!-- END:BUILD_REPORTS -->
