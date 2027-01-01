@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Add --version flag to show version info
+- Add categorise-faces command to categorise images by number of faces
 
 ### Changed
 - Upgrade PieMaker to 3.1.0
