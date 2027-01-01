@@ -38,6 +38,28 @@ The categorised images will then be moved to:
 * `some/output/folder/portrait` for images having portrait orientation
 * `some/output/folder/square` for images having square orientation
 
+### Categorise images by number of faces
+
+Command:
+
+```text
+oricat categorise-faces --input-dir some/input/folder/ --output-dir some/output/folder/
+```
+
+The categorised images will then be moved to:
+
+* `some/output/folder/no-face` for images without any face
+* `some/output/folder/one-face` for images having exactly one face
+* `some/output/folder/multiple-faces` for images having two or more faces
+
+Faces are detected using the [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) face detection model bundled with Oricat. Each detected face has a confidence score between 0 and 1, and only faces scoring at least `--score-threshold` (default `0.9`) are counted. Lower it to detect more faces, e.g. in crowded or dimly lit photos, raise it to reduce false positives:
+
+```text
+oricat categorise-faces --input-dir some/input/folder/ --output-dir some/output/folder/ --score-threshold 0.8
+```
+
+This only detects faces, it doesn't identify whose faces they are.
+
 ### Blur license plates in car images
 
 Command:
@@ -49,6 +71,10 @@ oricat blur-plates --input-dir some/input/folder/ --output-dir some/output/folde
 License plates detected in the images will be blurred. Processed images are written to the output directory preserving the original filenames.
 
 ## Colophon
+
+YuNet face detection model `oricat/models/face_detection_yunet_2023mar.onnx` is from [OpenCV Zoo](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet), licensed under the MIT License.
+
+Face fixture images in `examples/fixtures/categorise-faces/` are public domain photos from [NASA Image and Video Library](https://images.nasa.gov/) (`jsc2003e41874` and `STS051-S-002`).
 
 <!-- BEGIN:DEVELOPERS_GUIDE -->
 [Developer's Guide](https://cliffano.github.io/developers-guide-python.html)
