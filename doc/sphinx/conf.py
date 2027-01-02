@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'oricat'
-copyright = '2026, Cliffano Subagio'
+copyright = '2027, Cliffano Subagio'
 author = 'Cliffano Subagio'
 
 # -- General configuration ---------------------------------------------------
@@ -34,3 +34,7 @@ html_static_path = ['_static']
 # https://www.sphinx-doc.org/en/master/usage/extensions/todo.html#configuration
 
 todo_include_todos = True
+
+import os
+import sys
+sys.path.insert(0, os.path.abspath('../../../..'))

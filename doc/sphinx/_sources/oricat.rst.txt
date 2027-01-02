@@ -12,6 +12,14 @@ oricat.blur\_plates module
    :undoc-members:
    :show-inheritance:
 
+oricat.categorise\_faces module
+-------------------------------
+
+.. automodule:: oricat.categorise_faces
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 oricat.categorise\_orientation module
 -------------------------------------
 
