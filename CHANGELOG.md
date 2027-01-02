@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Upgrade PieMaker to 3.1.0
 - Upgrade dependencies to latest
+- Upgrade Pillow to 12.x, and NumPy to 2.x on Python 3.14, to fix installation on Python 3.14
+
+### Removed
+- Remove support for Python 3.10 and 3.11
 
 ## 1.0.0 - 2024-08-30
 ### Added
